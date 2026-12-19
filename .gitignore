@@ -3,3 +3,5 @@
 .pkg.tar.zst
 .tar.gz
 .db
+
+letov-release-*
