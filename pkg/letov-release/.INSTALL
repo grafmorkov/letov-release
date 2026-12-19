@@ -1,0 +1,24 @@
+post_install() {
+    # /usr/lib/os-release is owned by filesystem on Manjaro-based systems.
+    # Install our canonical copy and keep /etc/os-release as a symlink to it.
+    install -Dm644 /usr/lib/letov-release/os-release /usr/lib/os-release
+    ln -sfn ../usr/lib/os-release /etc/os-release
+
+    # /etc/manjaro-release is owned by filesystem; keep a backup and replace.
+    if [ -e /etc/manjaro-release ] && [ ! -L /etc/manjaro-release ]; then
+        mv -f /etc/manjaro-release /etc/manjaro-release.pkgorig
+    fi
+    printf 'LETOV OS %s\n' "$(cat /usr/lib/letov-release/version 2>/dev/null || echo unknown)" > /etc/letov-release
+}
+
+post_upgrade() {
+    post_install
+}
+
+post_remove() {
+    # Best-effort restore: if the original manjaro-release marker was backed up,
+    # leave system files as-is (a replacement release package should provide them).
+    if [ -e /etc/manjaro-release.pkgorig ] && [ ! -e /etc/manjaro-release ]; then
+        mv -f /etc/manjaro-release.pkgorig /etc/manjaro-release
+    fi
+}

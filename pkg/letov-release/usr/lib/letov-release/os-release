@@ -1,0 +1,12 @@
+NAME="Letov OS"
+PRETTY_NAME="Letov OS"
+ID=letov
+ID_LIKE="manjaro arch"
+VERSION="0.1"
+VERSION_ID="0.1"
+BUILD_ID=rolling
+ANSI_COLOR="0;97"
+HOME_URL="https://github.com/grafmorkov/letov-os"
+DOCUMENTATION_URL="https://github.com/grafmorkov/letov-os"
+SUPPORT_URL="https://github.com/grafmorkov/letov-os/issues"
+BUG_REPORT_URL="https://github.com/grafmorkov/letov-os/issues"

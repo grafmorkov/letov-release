@@ -1,0 +1,16 @@
+pkgbase = letov-release
+	pkgdesc = LETOV OS release identification files
+	pkgver = 0.1
+	pkgrel = 1
+	install = letov-release.install
+	arch = any
+	license = GPL-3.0-only
+	depends = lsb-release
+	provides = system-release
+	provides = manjaro-release
+	conflicts = manjaro-release
+	replaces = manjaro-release
+	backup = etc/lsb-release
+	backup = etc/letov-release
+
+pkgname = letov-release
